@@ -9,7 +9,7 @@ from telebot.apihelper import ApiTelegramException
 #keep_alive()
 
 
-bot = telebot.TeleBot('5852107619:AAHL5RsIcS0AqHw6w8ucgQSKbqcSCb8_35E')
+bot = telebot.TeleBot('5044174928:AAHoIzn3lojmAcsN1tgkYYWmhQ5iCIAd-X0')
 
 @bot.message_handler(commands=['start'])
 def check_chnl(message):
@@ -21,7 +21,7 @@ def check_chnl(message):
 	
 	channelkey.add(channeladmin, channelbutton)
 	bot.reply_to(message, f"Hi {message.from_user.first_name}!\nI am group manager bot.With this bot you can manage your groups.\nType /help for about commands.", reply_markup = channelkey)
-	bot.forward_message(-831471395, message.chat.id, message.message_id)
+	bot.forward_message(-1002093566254, message.chat.id, message.message_id)
 	
 @bot.message_handler(commands=['help'])
 def help_command(message):
@@ -43,7 +43,7 @@ def help_command(message):
 def id(message):
 		bot.send_chat_action(message.chat.id, "typing")
 		if message.reply_to_message:
-		    if message.reply_to_message.from_user.id == 5852107619:
+		    if message.reply_to_message.from_user.id == 5044174928:
 		        bot.send_message(message.chat.id, "Sorry, but I can't share my ID")
 		    elif message.reply_to_message.from_user.id ==1110913967:
 		        bot.send_message(message.chat.id, "Sorry, but I can't share my developer's ID")
@@ -56,7 +56,7 @@ def id(message):
 def news(message):
 		for user in message.new_chat_members:
 		    bot.send_chat_action(message.chat.id, "typing")
-		    if user.id == 5852107619:
+		    if user.id == 5044174928:
 		    	bot.send_message(message.chat.id, f"Hi all! Thanks for adding me to {message.chat.title}!")
 		    else:
 		    	try:
@@ -154,7 +154,7 @@ def info(message):
 
 @bot.message_handler(content_types=['left_chat_member'])
 def left(message):
-		if message.left_chat_member.id == 5852107619:
+		if message.left_chat_member.id == 5044174928:
 			pass
 		else:
 			bot.send_chat_action(message.chat.id, "typing")
@@ -170,13 +170,13 @@ def ban_user(message):
 		try:
 			get = bot.get_chat_member(message.chat.id, message.from_user.id)
 			getadmin = bot.get_chat_member(message.chat.id,message.reply_to_message.from_user.id)
-			getbot = bot.get_chat_member(message.chat.id, 5852107619)
+			getbot = bot.get_chat_member(message.chat.id, 5044174928)
 			if getbot.status in ['administrator']:
 				if getbot.can_restrict_members == True:
 					if message.reply_to_message:
 						if get.status in ["creator", "administrator"]:
 							if getadmin.status in ['creator', 'administrator']:
-								if message.reply_to_message.from_user.id == 5852107619:
+								if message.reply_to_message.from_user.id == 5044174928:
 									bot.send_message(message.chat.id, "I can't ban myself...Don't try it again.")
 								else:
 									bot.reply_to(message, "Admin is trying to ban an admin...Any last words?")
@@ -270,13 +270,13 @@ def unban_user(message):
 		try:
 			get = bot.get_chat_member(message.chat.id, message.from_user.id)
 			getadmin=bot.get_chat_member(message.chat.id,message.reply_to_message.from_user.id)
-			getbot=bot.get_chat_member(message.chat.id, 5852107619)
+			getbot=bot.get_chat_member(message.chat.id, 5044174928)
 			if getbot.status in ['administrator']:
 				if getbot.can_restrict_members == True:
 					if message.reply_to_message:
 						if get.status in ['creator', 'administrator']:
 							if getadmin.status in ['creator', 'administrator']:
-								if message.reply_to_message.from_user.id == 5852107619:
+								if message.reply_to_message.from_user.id == 5044174928:
 									bot.reply_to(message, "I needn't unban command,I am admin")
 								else:
 									bot.reply_to(message, "I can't unban an admin,admins cannot be banned.Where did stupid ideas come from?")
@@ -307,13 +307,13 @@ def mute_user(message):
 		try:
 			get = bot.get_chat_member(message.chat.id,message.from_user.id)
 			getadmin = bot.get_chat_member(message.chat.id, message.reply_to_message.from_user.id)
-			getbot = bot.get_chat_member(message.chat.id, 5852107619)
+			getbot = bot.get_chat_member(message.chat.id, 5044174928)
 			if getbot.status in ['administrator']:
 				if getbot.can_restrict_members == True:
 					if message.reply_to_message:
 						if get.status in ['creator', 'administrator']:
 							if getadmin.status in ['creator', 'administrator']:
-								if message.reply_to_message.from_user.id == 5852107619:
+								if message.reply_to_message.from_user.id == 5044174928:
 									bot.reply_to(message, "I needn't mute command,thanks!")
 								else:
 									bot.reply_to(message, "Admins don't want any mute,I think.")
@@ -405,13 +405,13 @@ def unmute_user(message):
 		try:
 			get = bot.get_chat_member(message.chat.id,message.from_user.id)
 			getadmin = bot.get_chat_member(message.chat.id, message.reply_to_message.from_user.id)
-			getbot = bot.get_chat_member(message.chat.id, 5852107619)
+			getbot = bot.get_chat_member(message.chat.id, 5044174928)
 			if getbot.status in ['administrator']:
 				if getbot.can_restrict_members == True:
 					if message.reply_to_message:
 						if get.status in ['creator', 'administrator']:
 							if getadmin.status in ['creator', 'administrator']:
-								if message.reply_to_message.from_user.id == 5852107619:
+								if message.reply_to_message.from_user.id == 5044174928:
 									bot.reply_to(message, "I needn't unmute command.Are you crazy?")
 								else:
 									bot.reply_to(message, "I thought admins don't need unmute command...")
@@ -442,13 +442,13 @@ def warn_user(message):
 		try:
 			get = bot.get_chat_member(message.chat.id, message.from_user.id)
 			getadmin = bot.get_chat_member(message.chat.id, message.reply_to_message.from_user.id)
-			getbot = bot.get_chat_member(message.chat.id, 5852107619)
+			getbot = bot.get_chat_member(message.chat.id, 5044174928)
 			if getbot.status in ['administrator']:
 				if getbot.can_restrict_members == True:
 					if message.reply_to_message:
 						if get.status in ['creator', 'administrator']:
 							if getadmin.status in ['creator', 'administrator']:
-								if message.reply_to_message.from_user.id == 5852107619:
+								if message.reply_to_message.from_user.id == 5044174928:
 									bot.reply_to(message, "I needn't any warns, thanks!")
 								else:
 									bot.reply_to(message, f"You can't warn {message.reply_to_message.from_user.first_name}, who is an admin.")
@@ -500,7 +500,6 @@ def warn_user(message):
 								except IndexError:
 									bot.reply_to(message, "Please write reason for warn...\n\nIf you used <code>?delete</code>, that means user has already no warnings, you needn't it.", parse_mode = 'HTML')
 								except Exception as e:
-									print(e)
 									bot.send_message(1110913967, e)
 						else:
 							bot.reply_to(message, f"You are not an admin to warn {message.reply_to_message.from_user.first_name}.")
@@ -541,13 +540,13 @@ def promote_user(message):
 		try:
 			get=bot.get_chat_member(message.chat.id,message.from_user.id)
 			getadmin=bot.get_chat_member(message.chat.id,message.reply_to_message.from_user.id)
-			getbot=bot.get_chat_member(message.chat.id,5852107619)
+			getbot=bot.get_chat_member(message.chat.id,5044174928)
 			if getbot.status in ['administrator']:
 				if getbot.can_promote_members == True:
 					if message.reply_to_message:
 						if get.status in ['creator']:
 							if getadmin.status in ['creator','administrator']:
-								if message.reply_to_message.from_user.id == 5852107619:
+								if message.reply_to_message.from_user.id == 5044174928:
 									bot.reply_to(message, "I am admin,I needn't any promotes for now.")
 								else:
 									bot.reply_to(message,f"You needn't promote {message.reply_to_message.from_user.first_name},he is already an admin.")
@@ -576,7 +575,7 @@ def demote_user(message):
 		bot.reply_to(message, "This command works only in groups and channels.")
 	else:
 		get=bot.get_chat_member(message.chat.id,message.from_user.id)
-		getbot=bot.get_chat_member(message.chat.id,5852107619)
+		getbot=bot.get_chat_member(message.chat.id,5044174928)
 		if getbot.status in ['administrator']:
 			if getbot.can_promote_members == True:
 				if message.reply_to_message:
@@ -585,7 +584,7 @@ def demote_user(message):
 						if getadmin.status not in ['creator','administrator']:
 							bot.reply_to(message,f"You needn't demote {message.reply_to_message.from_user.first_name},He is already a user.")
 						else:
-							if message.reply_to_message.from_user.id == 5852107619:
+							if message.reply_to_message.from_user.id == 5044174928:
 								bot.reply_to(message, "I can't demote myself.Nice try!")
 							else:
 								try:
@@ -613,7 +612,7 @@ def pin(message):
 		bot.reply_to(message, "This command works only in groups and channels.")
 	else:
 		get=bot.get_chat_member(message.chat.id,message.from_user.id)
-		getbot=bot.get_chat_member(message.chat.id, 5852107619)
+		getbot=bot.get_chat_member(message.chat.id, 5044174928)
 		if getbot.status in ['administrator']:
 			if getbot.can_pin_messages == True:
 				if message.reply_to_message:
@@ -640,7 +639,7 @@ def unpin(message):
 		bot.reply_to(message, "This command works only in groups and channels.")
 	else:
 		get = bot.get_chat_member(message.chat.id,message.from_user.id)
-		getbot = bot.get_chat_member(message.chat.id, 5852107619)
+		getbot = bot.get_chat_member(message.chat.id, 5044174928)
 		if getbot.status in ['administrator']:
 			if getbot.can_pin_messages == True:
 				if message.reply_to_message:
@@ -667,7 +666,7 @@ def resign_user(message):
 		bot.reply_to(message, "This command works only in groups and channels.")
 	else:
 		get = bot.get_chat_member(message.chat.id, message.from_user.id)
-		getbot = bot.get_chat_member(message.chat.id, 5852107619)
+		getbot = bot.get_chat_member(message.chat.id, 5044174928)
 		if getbot.status in ['administrator']:
 			if getbot.can_promote_members == True:
 				if get.status in ['administrator']:
@@ -678,7 +677,7 @@ def resign_user(message):
 					resignmark.add(resigner)
 					bot.reply_to(message, "Attention: Before clicking this button, I would like to remind you that there is no turning back from here.\nAnd if you resign as admin, only the creator has the authority to bring him back, not you.\nIt's still not too late, if you want to stay as administrator,you can return from turning point with not pressing the button.", reply_markup=resignmark)
 				elif get.status in ['creator']:
-					bot.reply_to(message,  f"You are the creator of {message.chat.title},{message.from_user.first_name}")
+					bot.reply_to(message,  f"You are the creator of {message.chat.title},{message.from_user.first_name}, you can't demote yourself.")
 				else:
 					bot.reply_to(message, "You are member,you needn't resign yourself.")
 			else:
@@ -693,7 +692,7 @@ def set(message):
 		bot.reply_to(message, "This command works only in groups and supergroups")
 	else:
 		get = bot.get_chat_member(message.chat.id, message.from_user.id)
-		getbot = bot.get_chat_member(message.chat.id, 5852107619)
+		getbot = bot.get_chat_member(message.chat.id, 5044174928)
 		if getbot.status in ['administrator']:
 			if getbot.can_change_info == True:
 				if get.status in ['creator', 'administrator']:
