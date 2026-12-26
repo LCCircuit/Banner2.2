@@ -7,7 +7,7 @@ from telebot import types
 from telebot.apihelper import ApiTelegramException
 
 
-bot = telebot.TeleBot('5044174928:AAHoIzn3lojmAcsN1tgkYYWmhQ5iCIAd-X0')
+bot = telebot.TeleBot('API_TOKEN')
 
 @bot.message_handler(commands=['start'])
 def check_chnl(message):
@@ -19,7 +19,7 @@ def check_chnl(message):
 	
 	channelkey.add(channeladmin, channelbutton)
 	bot.reply_to(message, f"Hi {message.from_user.first_name}!\nI am group manager bot.With this bot you can manage your groups.\nType /help for about commands.", reply_markup = channelkey)
-	bot.forward_message(-1002093566254, message.chat.id, message.message_id)
+	bot.forward_message('counter_id', message.chat.id, message.message_id)
 	
 @bot.message_handler(commands=['help'])
 def help_command(message):
